@@ -1,0 +1,36 @@
+$html = @'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registered Students</title>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#0f172a;color:#fff;padding:32px}
+    table{border-collapse:collapse;width:100%;margin-top:16px}
+    th,td{border-bottom:1px solid #334155;padding:10px;text-align:left;font-size:14px}
+    th{color:#94a3b8}
+  </style>
+</head>
+<body>
+  <h1>Registered students ({{ students|length }})</h1>
+  <table>
+    <tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>College</th><th>Branch</th><th>Year</th><th>Registered</th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ s.phone }}</td>
+      <td>{{ s.college }}</td>
+      <td>{{ s.branch }}</td>
+      <td>{{ s.year }}</td>
+      <td>{{ s.created_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No registrations yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
+'@
+[System.IO.File]::WriteAllText("$PWD\templates\students.html", $html)

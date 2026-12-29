@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="form-page">
+  <div class="card">
+    <h1>Student Registration</h1>
+    <p class="sub">Fill in your details to register.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="hp" aria-hidden="true">
+        <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <label>Full name
+        <input name="name" value="{{ data.get('name', '') }}" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" value="{{ data.get('email', '') }}" required>
+      </label>
+      <label>Phone
+        <input name="phone" value="{{ data.get('phone', '') }}" maxlength="10" required>
+      </label>
+      <label>College
+        <select name="college" id="college" required>
+          <option value="">Select college</option>
+          {% for c in colleges %}
+            <option value="{{ c }}" {{ 'selected' if data.get('college') == c }}>{{ c }}</option>
+          {% endfor %}
+          <option value="Other" {{ 'selected' if data.get('college') == 'Other' }}>Other</option>
+        </select>
+      </label>
+      <label id="other-wrap" style="display:none">Other college name
+        <input name="other_college" value="{{ data.get('other_college', '') }}">
+      </label>
+      <label>Branch
+        <input name="branch" value="{{ data.get('branch', '') }}" placeholder="e.g. IT, CSE" required>
+      </label>
+      <label>Year
+        <select name="year" required>
+          <option value="">Select year</option>
+          {% for y in [1, 2, 3, 4] %}
+            <option value="{{ y }}" {{ 'selected' if data.get('year') == y|string }}>{{ y }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" name="consent" {{ 'checked' if data.get('consent') }}>
+        I agree to share my details for registration purposes.
+      </label>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    var college = document.getElementById("college");
+    var wrap = document.getElementById("other-wrap");
+    function toggleOther() { wrap.style.display = college.value === "Other" ? "block" : "none"; }
+    college.addEventListener("change", toggleOther);
+    toggleOther();
+  </script>
+</body>
+</html>

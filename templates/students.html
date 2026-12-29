@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registered Students</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="list-page">
+  <h1>Registered students ({{ students|length }})</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="msg {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="bar">
+    <a href="{{ url_for('students_csv') }}">Export CSV</a>
+    <form method="POST" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="danger">Log out</button>
+    </form>
+  </div>
+
+  <table>
+    <tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>College</th><th>Branch</th><th>Year</th><th>Registered</th><th></th></tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ s.phone }}</td>
+      <td>{{ s.college }}</td>
+      <td>{{ s.branch }}</td>
+      <td>{{ s.year }}</td>
+      <td>{{ s.created_at }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('delete_student', sid=s.id) }}" onsubmit="return confirm('Delete this entry?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="9">No registrations yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

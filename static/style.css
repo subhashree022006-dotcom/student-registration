@@ -1,0 +1,23 @@
+body{font-family:system-ui,sans-serif;background:#0f172a;color:#fff;margin:0}
+body.form-page{display:flex;justify-content:center;padding:40px 16px}
+body.list-page{padding:32px}
+.card{background:#1e293b;border-radius:16px;padding:28px;width:100%;max-width:420px}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:#94a3b8;margin:0 0 20px;font-size:14px}
+label{display:block;font-size:13px;color:#cbd5e1;margin-top:14px}
+input,select{width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px}
+button{margin-top:22px;width:100%;padding:12px;border:0;border-radius:8px;background:#22d3ee;color:#0f172a;font-weight:600;font-size:15px;cursor:pointer}
+.msg{padding:10px;border-radius:8px;margin-bottom:10px;font-size:14px}
+.ok{background:#064e3b;color:#6ee7b7}
+.err{background:#4c0519;color:#fda4af}
+.check{display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+.check input{width:auto;margin-top:3px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.bar form{margin:0}
+.bar a,.bar button{width:auto;margin:0;padding:8px 14px;border-radius:8px;font-size:14px;text-decoration:none;background:#22d3ee;color:#0f172a;font-weight:600}
+td button{width:auto;margin:0;padding:6px 10px;font-size:13px}
+.danger{background:#e11d48;color:#fff}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+th,td{border-bottom:1px solid #334155;padding:10px;text-align:left;font-size:14px}
+th{color:#94a3b8}
